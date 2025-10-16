@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Klub Odontologia Inteligente</title>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --verde-klub: #8ca04e;
+      --cinza-klub: #4a4b4e;
+      --fundo: #d9e0d0;
+      --branco: #ffffff;
+      --preto: #111111;
+      --borda: #e8e8e8;
+      --shadow: 0 6px 16px rgba(0,0,0,.08);
+      --radius: 16px;
+      --container: 1180px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: 'Poppins', system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, 'Helvetica Neue', Arial, 'Noto Sans', 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', sans-serif;
+      background-color: #f7f8f7;
+      color: var(--cinza-klub);
+      line-height: 1.5;
+    }
+
+    a { color: inherit; text-decoration: none; }
+    img { display: block; max-width: 100%; height: auto; }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin-inline: auto;
+      padding-inline: 24px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      height: 44px;
+      padding: 0 18px;
+      border: none;
+      border-radius: 999px;
+      background: var(--verde-klub);
+      color: var(--branco);
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform .06s ease, filter .2s ease;
+    }
+    .btn:hover { filter: brightness(.95); }
+    .btn:active { transform: translateY(1px); }
+
+    header { background: var(--fundo); }
+    .top-bar {
+      background: var(--branco);
+      border-bottom: 1px solid var(--borda);
+    }
+    .top-bar .wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding-block: 14px;
+    }
+    .logo { height: 48px; width: auto; }
+    .social { display: flex; align-items: center; gap: 12px; font-size: 20px; }
+
+    .hero {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      background: linear-gradient(180deg, var(--verde-klub), #768d40);
+      color: var(--branco);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: url('https://picsum.photos/1600/900?random=21');
+      background-size: cover;
+      background-position: center;
+      opacity: .18;
+      z-index: -1;
+    }
+    .hero .wrap {
+      display: grid;
+      grid-template-columns: 1.1fr .9fr;
+      align-items: center;
+      gap: 40px;
+      padding: 64px 0;
+    }
+    .hero h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 44px); line-height: 1.15; font-weight: 700; letter-spacing: .2px; }
+    .hero p { margin: 0 0 22px; font-size: clamp(15px, 1.8vw, 18px); }
+    .hero-figure {
+      background: var(--branco);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      border: 1px solid var(--borda);
+    }
+
+    .section { padding: 56px 0; }
+    .topics { display: grid; grid-template-columns: 1fr; gap: 56px; }
+    .topic { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; }
+    .topic.media-left .media { grid-column: span 5; }
+    .topic.media-left .content { grid-column: span 7; }
+    .topic.media-right .content { grid-column: span 7; }
+    .topic.media-right .media { grid-column: span 5; }
+
+    .media {
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--borda);
+      background: var(--branco);
+    }
+    .media img, .media video { width: 100%; display: block; }
+
+    .content h2 { margin: 0 0 10px; color: var(--preto); font-size: clamp(22px, 2.6vw, 30px); }
+    .content p { margin: 0 0 16px; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 20px;
+    }
+    .card {
+      grid-column: span 3;
+      background: var(--branco);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--borda);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform .2s ease;
+    }
+    .card:hover { transform: translateY(-4px); }
+    .card-body { padding: 14px; }
+    .card h3 { margin: 0; color: var(--preto); font-size: 18px; }
+
+    /* Modal para explicações */
+    .modal {
+      position: fixed;
+      inset: 0;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      background: rgba(0,0,0,.5);
+      z-index: 9999;
+    }
+    .modal-content {
+      background: var(--branco);
+      border-radius: var(--radius);
+      max-width: 600px;
+      width: 90%;
+      padding: 24px;
+      position: relative;
+    }
+    .modal-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+    }
+
+    footer { background: var(--fundo); margin-top: 40px; }
+    .footer-cta { background: var(--verde-klub); color: var(--branco); text-align: center; padding: 44px 0; }
+    .footer-cta h2 { margin: 0 0 12px; font-size: clamp(22px, 3vw, 32px); }
+    .footer-bottom { background: var(--branco); border-top: 1px solid var(--borda); }
+    .footer-bottom .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 16px; }
+
+    @media (max-width: 1024px) {
+      .hero .wrap { grid-template-columns: 1fr; }
+      .topic.media-left .media,
+      .topic.media-left .content,
+      .topic.media-right .media,
+      .topic.media-right .content { grid-column: 1 / -1; }
+      .card { grid-column: span 6; }
+    }
+    @media (max-width: 640px) {
+      .card { grid-column: span 12; }
+      .footer-bottom .wrap { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <!-- HEADER -->
+  <header>
+    <div class="top-bar">
+      <div class="container wrap">
+        <img class="logo" src="Logo Klub.png" alt="Logo Klub Odontologia Inteligente" />
+        <nav class="social" aria-label="Redes sociais">
+          <a href="#" aria-label="Site">🌐</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </nav>
+      </div>
+    </div>
+
+    <section class="hero">
+      <div class="container wrap">
+        <div>
+          <h1>Odontologia inteligente para resultados previsíveis</h1>
+          <p>Protocolos modernos, tecnologia e acompanhamento próximo para você e sua família sorrirem com segurança.</p>
+          <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Falar no WhatsApp</a>
+        </div>
+        <figure class="hero-figure">
+          <img src="https://picsum.photos/800/520?random=2" alt="Equipe odontológica atendendo paciente" />
+        </figure>
+      </div>
+    </section>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="section">
+      <div class="container topics">
+        <!-- Tópicos existentes -->
+        <article class="topic media-left">
+          <div class="media">
+            <img src="https://picsum.photos/620/780?random=3" alt="Sala de atendimento moderna" />
+          </div>
+          <div class="content">
+            <h2>Clínica moderna e acolhedora</h2>
+            <p>Espaços pensados para o seu conforto, com biossegurança e equipamentos de última geração.</p>
+            <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Agendar avaliação</a>
+          </div>
+        </article>
+
+        <article class="topic media-left">
+          <div class="media">
+            <video controls poster="https://picsum.photos/800/450?random=4">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+              Seu navegador não suporta o elemento de vídeo.
+            </video>
+          </div>
+          <div class="content">
+            <h2>Tratamentos explicados com clareza</h2>
+            <p>Transparência total: cada etapa é apresentada com linguagem simples, sem surpresas.</p>
+            <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Tirar dúvidas</a>
+          </div>
+        </article>
+
+        <!-- Grid de procedimentos -->
+        <div class="grid" aria-label="Destaques">
+          <article class="card" data-info="Clareamento dental ajuda a remover manchas e deixar seu sorriso mais branco e saudável.">
+            <img src="https://picsum.photos/600/400?random=5" alt="Clareamento dental" />
+            <div class="card-body"><h3>Clareamento</h3></div>
+          </article>
+          <article class="card" data-info="Ortodontia corrige o alinhamento dos dentes, melhorando estética e função.">
+            <img src="https://picsum.photos/600/400?random=6" alt="Aparelho ortodôntico" />
+            <div class="card-body"><h3>Ortodontia</h3></div>
+          </article>
+          <article class="card" data-info="Implantes dentários substituem dentes perdidos de forma duradoura e natural.">
+            <img src="https://picsum.photos/600/400?random=7" alt="Implantes dentários" />
+            <div class="card-body"><h3>Implantes</h3></div>
+          </article>
+          <article class="card" data-info="Harmonização orofacial melhora estética facial e equilíbrio do sorriso.">
+            <img src="https://picsum.photos/600/400?random=8" alt="Harmonização orofacial" />
+            <div class="card-body"><h3>Harmonização</h3></div>
+          </article>
+        </div>
+
+        <!-- Tópico 3 -->
+        <article class="topic media-right">
+          <div class="content">
+            <h2>Acompanhamento digital</h2>
+            <p>Teleorientação e check-ins facilitam a sua rotina sem perder a qualidade do cuidado.</p>
+            <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Falar com atendente</a>
+          </div>
+          <div class="media">
+            <video controls poster="https://picsum.photos/800/450?random=9">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+              Seu navegador não suporta o elemento de vídeo.
+            </video>
+          </div>
+        </article>
+
+        <!-- Mini grade -->
+        <div class="grid" aria-label="Mais serviços">
+          <article class="card" style="grid-column: span 6;">
+            <img src="https://picsum.photos/900/520?random=10" alt="Radiografia panorâmica" />
+            <div class="card-body"><h3>Radiologia e diagnóstico</h3></div>
+          </article>
+          <article class="card" style="grid-column: span 6;">
+            <img src="https://picsum.photos/900/520?random=11" alt="Atendimento humanizado" />
+            <div class="card-body"><h3>Atendimento humanizado</h3></div>
+          </article>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- NOVA SEÇÃO: Videoaulas -->
+    <section class="section">
+      <div class="container">
+        <h2>Videoaulas</h2>
+        <div class="grid" aria-label="Videoaulas">
+          <article class="card">
+            <video controls poster="https://picsum.photos/600/400?random=12">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+            </video>
+            <div class="card-body"><h3>Videoaula 1</h3></div>
+          </article>
+          <article class="card">
+            <video controls poster="https://picsum.photos/600/400?random=13">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+            </video>
+            <div class="card-body"><h3>Videoaula 2</h3></div>
+          </article>
+          <article class="card">
+            <video controls poster="https://picsum.photos/600/400?random=14">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+            </video>
+            <div class="card-body"><h3>Videoaula 3</h3></div>
+          </article>
+          <article class="card">
+            <video controls poster="https://picsum.photos/600/400?random=15">
+              <source src="https://files.samplelib.com/samples/video/mp4/sample-960x540.mp4" type="video/mp4" />
+            </video>
+            <div class="card-body"><h3>Videoaula 4</h3></div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Modal -->
+  <div class="modal" id="infoModal">
+    <div class="modal-content">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <p id="modalText"></p>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-cta">
+      <div class="container">
+        <h2>Pronto para começar sua transformação?</h2>
+        <a class="btn" href="https://wa.me/5500000000000" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp</a>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container wrap">
+        <img class="logo" src="Logo Klub.png" alt="Logo Klub Odontologia Inteligente" />
+        <nav class="social" aria-label="Redes sociais">
+          <a href="#" aria-label="Site">🌐</a>
+          <a href="#" aria-label="Instagram">📷</a>
+          <a href="#" aria-label="WhatsApp">💬</a>
+        </nav>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card[data-info]');
+    const modal = document.getElementById('infoModal');
+    const modalText = document.getElementById('modalText');
+    const modalClose = document.getElementById('modalClose');
+
+    cards.forEach(card => {
+      card.addEventListener('click', () => {
+        modalText.textContent = card.dataset.info;
+        modal.style.display = 'flex';
+      });
+    });
+
+    modalClose.addEventListener('click', () => {
+      modal.style.display = 'none';
+    });
+
+    window.addEventListener('click', (e) => {
+      if(e.target === modal) modal.style.display = 'none';
+    });
+  </script>
+</body>
+</html>
